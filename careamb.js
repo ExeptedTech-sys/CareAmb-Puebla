@@ -1,5 +1,8 @@
 'use strict';
 (() => {
+ // Generic contact signal; optional GTM measurement handles consent separately.
+ const signal=action=>document.dispatchEvent(new CustomEvent('careamb:contact',{detail:{action}}));
+ document.addEventListener('click',e=>{const a=e.target.closest('a[data-careamb-action]');if(!a)return;const action=a.dataset.careambAction;if(action==='contact_phone'||action==='contact_whatsapp')signal(action);});
  const menu=document.querySelector('.mobile-menu');
  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
  const narrow=window.matchMedia('(max-width:900px)');
@@ -21,7 +24,7 @@
   const url=()=>`https://wa.me/522211036006?text=${encodeURIComponent(build())}`;
   const sync=()=>{alert.hidden=!/urgencia/i.test(service.value);message.textContent=build();direct.href=url();};
   [service,region,timing].filter(Boolean).forEach(el=>el.addEventListener('change',sync));
-  form.addEventListener('submit',e=>{e.preventDefault();window.location.assign(url());});
+  form.addEventListener('submit',e=>{e.preventDefault();signal('contact_whatsapp');window.location.assign(url());});
   const copyMessage=form.querySelector('.copy-message');
   if(copyMessage)copyMessage.addEventListener('click',async()=>{const status=form.querySelector('.message-status');try{await navigator.clipboard.writeText(build());status.textContent='Mensaje copiado.';}catch{status.textContent='Puedes seleccionar y copiar el texto de arriba.';}});
   sync();preview.hidden=false;form.querySelector('.quote-submit').hidden=false;

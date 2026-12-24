@@ -28,7 +28,7 @@ for f in files:
  def meta(m):
   tag=m.group(0)
   if 'property="og:url"' in tag:return re.sub(r'content="[^"]*"',f'content="{url}"',tag)
-  if 'property="og:image"' in tag:return re.sub(r'content="([^"]*)"',lambda k:'content="'+html.escape(absolute(html.unescape(k.group(1))),quote=True)+'"',tag)
+  if 'property="og:image"' in tag or 'name="twitter:image"' in tag:return re.sub(r'content="([^"]*)"',lambda k:'content="'+html.escape(absolute(html.unescape(k.group(1))),quote=True)+'"',tag)
   return tag
  t=re.sub(r'<meta\b[^>]*>',meta,t)
  t=re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)',lambda m:m[1]+json.dumps(walk(json.loads(m[2])),ensure_ascii=False,separators=(',',':'))+m[3],t,flags=re.S)
